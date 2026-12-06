@@ -1,0 +1,27 @@
+name: HealthBridge
+options:
+  bundleIdPrefix: dev.example
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  HealthBridge:
+    path: .
+targets:
+  HealthBridge:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: HealthBridge
+        product: HealthBridgeKit
+      - package: HealthBridge
+        product: HealthBridgeUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.example.healthbridge
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: App/HealthBridge.entitlements
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "HealthBridge reads steps, resting heart rate, sleep and workouts to show them on screen. Data leaves your device only if you enable sync."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: YES
